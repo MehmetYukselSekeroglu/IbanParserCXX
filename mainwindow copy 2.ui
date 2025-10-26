@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>900</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>IBAN Parser - Kurumsal Analiz Aracı</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f8f9fa, stop: 1 #e9ecef);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+QTabWidget::pane {
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    background-color: white;
+    margin: 5px;
+}
+
+QTabWidget::tab-bar {
+    alignment: center;
+}
+
+QTabBar::tab {
+    background-color: #6c757d;
+    color: white;
+    padding: 12px 24px;
+    margin: 2px;
+    border: none;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    font-weight: bold;
+    min-width: 120px;
+}
+
+QTabBar::tab:selected {
+    background-color: #007bff;
+    color: white;
+}
+
+QTabBar::tab:hover {
+    background-color: #495057;
+}
+
+QPushButton {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-width: 100px;
+}
+
+QPushButton:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+QPushButton:pressed {
+    background-color: #004085;
+}
+
+QPushButton#pushButton_clear {
+    background-color: #6c757d;
+}
+
+QPushButton#pushButton_clear:hover {
+    background-color: #545b62;
+}
+
+QLineEdit {
+    padding: 12px;
+    border: 2px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    selection-background-color: #007bff;
+}
+
+QLineEdit:focus {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+QTextBrowser {
+    background-color: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+QLabel {
+    font-size: 14px;
+    font-weight: bold;
+    color: #495057;
+}
+
+QGroupBox {
+    font-weight: bold;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    background-color: white;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 8px 0 8px;
+    color: #007bff;
+}
+
+QStatusBar {
+    background-color: #343a40;
+    color: white;
+    font-size: 12px;
+}
+
+QProgressBar {
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    text-align: center;
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+QProgressBar::chunk {
+    background-color: #007bff;
+    border-radius: 4px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab">
+       <attribute name="title">
+        <string>🔍 IBAN Çözümleyici</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <widget class="QGroupBox" name="groupBox">
+          <property name="title">
+           <string>IBAN Girişi</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label">
+             <property name="text">
+              <string>IBAN Numaranız:</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEdit_iban_input">
+             <property name="placeholderText">
+              <string>TR330006100519786457841326</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0" colspan="2">
+            <layout class="QHBoxLayout" name="horizontalLayout">
+             <item>
+              <spacer name="horizontalSpacer">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pushButton_parse">
+               <property name="text">
+                <string>🚀 IBAN Çözümle</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pushButton_clear">
+               <property name="text">
+                <string>🗑️ Temizle</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_2">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBox_2">
+          <property name="title">
+           <string>Analiz Sonuçları</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_3">
+           <item>
+            <widget class="QTextBrowser" name="textBrowser_output"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_2">
+       <attribute name="title">
+        <string>ℹ️ Hakkında</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <item>
+         <widget class="QLabel" name="label_about">
+          <property name="text">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;
+&lt;center&gt;
+&lt;div style=&quot;background: linear-gradient(135deg, #007bff, #6610f2); padding: 40px; border-radius: 15px; color: white; margin: 20px;&quot;&gt;
+&lt;h1 style=&quot;font-size: 36px; margin-bottom: 10px;&quot;&gt;🏦 IBAN Parser&lt;/h1&gt;
+&lt;h2 style=&quot;font-size: 24px; margin-bottom: 20px;&quot;&gt;Kurumsal Analiz Aracı&lt;/h2&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;text-align: left; max-width: 600px; margin: 30px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);&quot;&gt;
+&lt;h3 style=&quot;color: #007bff;&quot;&gt;📊 Özellikler&lt;/h3&gt;
+&lt;ul style=&quot;line-height: 1.8;&quot;&gt;
+&lt;li&gt;🔍 IBAN numaralarını detaylı analiz&lt;/li&gt;
+&lt;li&gt;🏛️ 35+ Türk bankası desteği&lt;/li&gt;
+&lt;li&gt;🌍 Çoklu ülke IBAN formatları&lt;/li&gt;
+&lt;li&gt;🕸️ Web tabanlı veri kazıma&lt;/li&gt;
+&lt;li&gt;📱 Modern ve kullanıcı dostu arayüz&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 style=&quot;color: #007bff; margin-top: 25px;&quot;&gt;👨‍💻 Geliştirici&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;PRIME Development Team&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Versiyon: 2.0.0&lt;/p&gt;
+&lt;p&gt;Derleme: 2025&lt;/p&gt;
+
+&lt;h3 style=&quot;color: #007bff; margin-top: 25px;&quot;&gt;🔒 Güvenlik&lt;/h3&gt;
+&lt;p&gt;Bu uygulama tamamen yerel olarak çalışır. IBAN bilgileriniz hiçbir sunucuya gönderilmez.&lt;/p&gt;
+
+&lt;div style=&quot;margin-top: 30px; padding: 15px; background: #e9ecef; border-radius: 8px; text-align: center;&quot;&gt;
+&lt;p style=&quot;margin: 0; color: #6c757d;&quot;&gt;© 2025 PRIME - Tüm hakları saklıdır.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/center&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar">
+   <property name="styleSheet">
+    <string notr="true">QStatusBar::item { border: none; }</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
